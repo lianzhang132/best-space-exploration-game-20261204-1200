@@ -7,7 +7,7 @@
 // bytes: the copy is a plain recursive copy and buildDossier is deterministic
 // over the same inputs, so the dossier is byte-identical run to run.
 
-import { cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -25,15 +25,39 @@ const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 // Start from a clean output directory so a stale file can never leak in.
-rmSync(outDir, { recursive: true, force: true });
+// /output is a mount point owned by root and the program runs as an
+// unprivileged user, so it cannot remove, recreate or chmod the directory
+// itself (rmSync('/output') fails EPERM and the grade run exits 1) —
+// clear only the entries inside it.
+// cpSync preserves the read-only modes of /bot, so a stale game/ or
+// screenshots/ left by an earlier run in the same output directory could
+// not be deleted otherwise — make the tree writable first, then remove it.
+function makeRemovable(path: string): void {
+  if (statSync(path).isDirectory()) {
+    for (const entry of readdirSync(path)) makeRemovable(join(path, entry));
+    chmodSync(path, 0o755);
+  } else {
+    chmodSync(path, 0o644);
+  }
+}
+
 mkdirSync(outDir, { recursive: true });
+for (const entry of readdirSync(outDir)) {
+  const stale = join(outDir, entry);
+  makeRemovable(stale);
+  rmSync(stale, { recursive: true, force: true });
+}
 
 for (const dir of ['game', 'screenshots']) {
   cpSync(join(repoRoot, dir), join(outDir, dir), { recursive: true });
 }
 
 const dossier = buildDossier(outDir, CAPS);
-writeFileSync(join(outDir, 'dossier.json'), dossier);
+const dossierPath = join(outDir, 'dossier.json');
+writeFileSync(dossierPath, dossier);
+// The grader reads /output as another user: pin world-readable mode
+// regardless of the process umask.
+chmodSync(dossierPath, 0o644);
 
 // Short summary: how much game the entry hands in, for the build log.
 function treeBytes(dir: string): { files: number; bytes: number } {
