@@ -1,0 +1,4 @@
+# Build output (main.ts writes the entry here for local checks)
+out/
+# Playwright / local test scripts (not part of the entry)
+shots/

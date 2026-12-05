@@ -1,0 +1,222 @@
+/* Vesper Reach — interface styling. Deep-space palette, amber instruments,
+   no external assets: every visual is CSS or canvas-drawn. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: #04060d;
+  color: #dfe8f2;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+#frame {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%) scale(var(--fit, 1));
+  transform-origin: center center;
+  background: #04060d;
+  border: 1px solid #1b2740;
+  box-shadow: 0 0 60px rgba(40, 90, 180, 0.25);
+}
+
+#game { display: block; width: 1280px; height: 800px; }
+
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3, 6, 14, 0.85), rgba(3, 6, 14, 0));
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+#hud button { pointer-events: auto; }
+
+.hud-left { display: flex; flex-direction: column; gap: 5px; width: 300px; }
+.hud-mid { display: flex; gap: 26px; align-items: baseline; }
+.hud-right { display: flex; gap: 8px; }
+
+.meter { display: flex; align-items: center; gap: 8px; }
+.label { color: #8fa8c8; font-size: 11px; font-weight: 600; }
+.num { color: #e8f1ff; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
+.bar {
+  flex: 1;
+  height: 9px;
+  background: rgba(120, 150, 200, 0.18);
+  border: 1px solid rgba(140, 170, 220, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fill { height: 100%; transition: width 0.15s linear; }
+.fill.fuel { background: linear-gradient(90deg, #e8a33d, #ffd27a); }
+.fill.hull { background: linear-gradient(90deg, #3fae7a, #7fe0ae); }
+.fill.time { background: linear-gradient(90deg, #5b8fe0, #9cc4ff); }
+
+.stat { text-align: center; }
+.stat .label { display: block; margin-bottom: 1px; }
+.stat .big { font-size: 26px; font-weight: 700; color: #ffd27a; font-variant-numeric: tabular-nums; }
+.stat .goal { color: #8fa8c8; font-size: 12px; }
+
+button {
+  background: #12233f;
+  color: #cfe0f8;
+  border: 1px solid #3a5a8a;
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+button:hover { background: #1b3258; border-color: #6f9bd8; }
+button:active { transform: translateY(1px); }
+
+/* ---- Ship's log ---- */
+#logPanel {
+  position: absolute;
+  top: 74px;
+  right: 12px;
+  width: 268px;
+  max-height: 380px;
+  overflow: hidden;
+  background: rgba(4, 8, 18, 0.78);
+  border: 1px solid rgba(90, 130, 190, 0.4);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+#logPanel h2 {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #8fa8c8;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(90, 130, 190, 0.3);
+  padding-bottom: 6px;
+}
+#logList { list-style: none; }
+#logList li {
+  padding: 4px 0 4px 14px;
+  line-height: 1.45;
+  color: #c9d8ec;
+  position: relative;
+}
+#logList li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #e8a33d;
+}
+#logList li.fresh { color: #ffd27a; }
+#logList li.dim { color: #7e93b0; }
+#hint {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(90, 130, 190, 0.3);
+  color: #7e93b0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#hint b { color: #c9d8ec; }
+
+/* ---- Minimap ---- */
+#minimap {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(90, 130, 190, 0.45);
+  border-radius: 4px;
+  background: rgba(4, 8, 18, 0.7);
+}
+
+/* ---- Discovery banner ---- */
+#banner {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 32, 8, 0.9);
+  border: 1px solid #e8a33d;
+  border-radius: 6px;
+  padding: 10px 22px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(232, 163, 61, 0.35);
+  animation: bannerIn 0.25s ease-out;
+}
+#banner .b-title { color: #ffd27a; font-size: 17px; font-weight: 700; letter-spacing: 0.06em; }
+#banner .b-sub { color: #dfe8f2; font-size: 13px; margin-top: 2px; }
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---- Overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 10, 0.72);
+  backdrop-filter: blur(2px);
+}
+.card {
+  width: 620px;
+  max-height: 760px;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #0a1226, #060a18);
+  border: 1px solid #33507e;
+  border-radius: 10px;
+  padding: 30px 36px;
+  box-shadow: 0 0 80px rgba(50, 110, 220, 0.3);
+}
+.kicker { color: #e8a33d; font-size: 11px; letter-spacing: 0.28em; font-weight: 700; }
+.card h1 {
+  font-size: 44px;
+  letter-spacing: 0.14em;
+  color: #f2f7ff;
+  margin: 8px 0 4px;
+  text-shadow: 0 0 24px rgba(120, 170, 255, 0.55);
+}
+.tagline { color: #9db4d4; font-size: 15px; font-style: italic; margin-bottom: 14px; }
+.card p { font-size: 14.5px; line-height: 1.6; color: #c9d8ec; margin-bottom: 12px; }
+.card ul { margin: 0 0 14px 20px; }
+.card li { font-size: 14px; line-height: 1.65; color: #c9d8ec; margin-bottom: 5px; }
+.card li b { color: #ffd27a; }
+.goal-line { border-left: 3px solid #e8a33d; padding-left: 12px; }
+.card button {
+  display: block;
+  margin: 18px auto 10px;
+  font-size: 15px;
+  padding: 12px 34px;
+  background: #e8a33d;
+  color: #1a1206;
+  border-color: #ffd27a;
+  font-weight: 700;
+}
+.card button:hover { background: #ffc95e; }
+.controls { text-align: center; color: #7e93b0 !important; font-size: 12px !important; }
+
+.results {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.result { text-align: center; min-width: 84px; }
+.result .label { display: block; margin-bottom: 3px; }
+.result .big { font-size: 26px; font-weight: 700; color: #ffd27a; font-variant-numeric: tabular-nums; }
+.rank { text-align: center; font-size: 16px !important; }
+.rank b { color: #ffd27a; font-size: 19px; letter-spacing: 0.06em; }

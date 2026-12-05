@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesper Reach — a survey pilot's run</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelNum" class="num">100</span></div>
+      <div class="meter"><span class="label">HULL</span><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullNum" class="num">100</span></div>
+      <div class="meter"><span class="label">TIME</span><div class="bar"><div id="timeFill" class="fill time"></div></div><span id="timeNum" class="num">6:00</span></div>
+    </div>
+    <div class="hud-mid">
+      <div class="stat"><span class="label">SURVEY DATA</span><span id="dataNum" class="big">0</span><span class="goal">/ 100</span></div>
+      <div class="stat"><span class="label">ARTIFACTS</span><span id="artNum" class="big">0</span></div>
+      <div class="stat"><span class="label">CHARTED</span><span id="chartNum" class="big">0</span><span class="goal">/ 7 worlds</span></div>
+    </div>
+    <div class="hud-right">
+      <button id="muteBtn" type="button" title="Toggle sound (M)">SOUND ON</button>
+      <button id="pauseBtn" type="button" title="Pause (P)">PAUSE</button>
+    </div>
+  </div>
+
+  <aside id="logPanel" class="hidden">
+    <h2>SHIP'S LOG</h2>
+    <ol id="logList"></ol>
+    <p id="hint">WASD / arrows — thrust &nbsp;·&nbsp; hold <b>E</b> near a world to scan &nbsp;·&nbsp; fly close to a charted world to harvest</p>
+  </aside>
+
+  <canvas id="minimap" class="hidden" width="220" height="164"></canvas>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="startScreen" class="overlay">
+    <div class="card">
+      <p class="kicker">MAKE.FUN · BEST SPACE EXPLORATION GAME</p>
+      <h1>VESPER REACH</h1>
+      <p class="tagline">A survey pilot's run through unmapped space.</p>
+      <p>The beacon network is dying. You are the last cartographer of the
+      Vesper Reach, with one shift — <b>six minutes</b> — and one tank of fuel
+      to chart a sector nobody has mapped.</p>
+      <ul>
+        <li><b>Thrust</b> with WASD or arrow keys. Your skiff drifts — fuel is the only brake.</li>
+        <li>Hold <b>E</b> beside a world to <b>scan</b> it. A scan is survey data, and data is the score.</li>
+        <li>Fly close to a charted world to <b>harvest</b> its yield: fuel, artifacts, more data.</li>
+        <li><b>Salvage</b> the derelicts. <b>Ride</b> the wormhole when the far side calls.</li>
+        <li>Dodge the asteroid fields — a hull at zero ends the run.</li>
+      </ul>
+      <p class="goal-line">Chart <b>100 survey data</b> before fuel or time runs out, and the Reach is yours.</p>
+      <button id="startBtn" type="button">BEGIN SURVEY</button>
+      <p class="controls">WASD / arrows thrust · E scan · P pause · M sound · mouse for menus</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="card">
+      <p class="kicker" id="endKicker">SHIFT OVER</p>
+      <h1 id="endTitle">THE REACH KEEPS ITS SECRETS</h1>
+      <p id="endStory" class="tagline"></p>
+      <div class="results">
+        <div class="result"><span class="label">SURVEY DATA</span><span id="endData" class="big">0</span></div>
+        <div class="result"><span class="label">WORLDS CHARTED</span><span id="endCharted" class="big">0 / 7</span></div>
+        <div class="result"><span class="label">ARTIFACTS</span><span id="endArt" class="big">0</span></div>
+        <div class="result"><span class="label">FUEL LEFT</span><span id="endFuel" class="big">0</span></div>
+        <div class="result"><span class="label">TIME LEFT</span><span id="endTime" class="big">0:00</span></div>
+      </div>
+      <p class="rank">PILOT RANK: <b id="endRank">Drifter</b></p>
+      <button id="againBtn" type="button">FLY AGAIN</button>
+      <p class="controls">Same sector, same seed — beat your own chart.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
